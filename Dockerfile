@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 # Двухэтапная сборка: в итоговом образе нет pip-кэша, исходников и инструментов сборки.
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY pyproject.toml README.md ./
 COPY src ./src
 RUN pip install --no-cache-dir --prefix=/install .
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="secgate" \
       org.opencontainers.image.description="Security gate for CI: Trivy, Bandit, Semgrep, pip-audit" \
       org.opencontainers.image.source="https://github.com/tob1s3/secgate" \
